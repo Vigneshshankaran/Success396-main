@@ -3,6 +3,7 @@ import { trackPurchase } from "@/lib/pixel";
 
 declare global {
   interface Window {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     Razorpay: any;
   }
 }
@@ -22,6 +23,7 @@ interface RazorpayOptions {
     color?: string;
   };
   onSuccess?: (response: RazorpayResponse) => void;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   onFailure?: (error: any) => void;
 }
 
@@ -91,6 +93,7 @@ export function useRazorpay() {
 
       const rzp = new window.Razorpay(razorpayOptions);
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       rzp.on("payment.failed", (response: any) => {
         options.onFailure?.(response.error);
       });
